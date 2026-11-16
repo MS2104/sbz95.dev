@@ -293,3 +293,44 @@ pre.code-snippet {
   margin: 0 auto 20px;
   line-height: 1.6;
 }
+
+/* Layout fixes: keep project page sections in one readable column */
+.content h2 {
+  margin: 40px 0 12px;
+}
+
+.content p + p {
+  margin-top: 14px;
+}
+
+.content p > img {
+  display: block;
+  margin: 20px auto;
+  padding: 0;
+  border-radius: 8px;
+}
+
+.project-hero .hero-image {
+  max-height: 420px;
+  object-fit: contain;
+}
+
+.content ul.problems {
+  display: grid;
+  gap: 14px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.problems li {
+  background: rgba(0, 0, 0, 0.28);
+  border-radius: 10px;
+  padding: 14px 18px;
+  line-height: 1.6;
+}
+
+.syringeyapping {
+  max-width: 800px;
+  padding: 0;
+  margin-top: 14px;
+}

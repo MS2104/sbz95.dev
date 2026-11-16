@@ -147,3 +147,7 @@ h1, h2 {
   background-color: rgba(255, 255, 255, 0.3);
   text-decoration: none;
 }
+.skill-list {
+  padding-left: 0;
+  text-align: center;
+}
