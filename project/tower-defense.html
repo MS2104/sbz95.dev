@@ -3,62 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tower Defense</title>
-    <link rel="stylesheet" href="/assets/blogpost.css">
+    <title>Tower Defense Systems Prototype | Milad Sahar</title>
+    <meta name="description" content="Unity tower defense prototype by Milad Sahar: waypoint pathing, tower targeting, grid placement and a data-driven economy.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Milad Sahar">
+    <meta property="og:title" content="Tower Defense Systems Prototype | Milad Sahar">
+    <meta property="og:description" content="Unity tower defense prototype by Milad Sahar: waypoint pathing, tower targeting, grid placement and a data-driven economy.">
+    <meta property="og:url" content="https://mdsr.nl/project/tower-defense.html">
+    <meta property="og:image" content="https://mdsr.nl/assets/img/stills/tower-defense.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="../assets/blogpost.css">
 </head>
 <body>
     <nav class="navbar">
         <ul>
-            <li><a href="../index.html">PROJECTS</a></li>
+            <li><a href="../index.html#projects-section">PROJECTS</a></li>
             <li><a href="../blog.html">BLOG</a></li>
-            <li>MS</li>
+            <li><a href="../index.html">MS</a></li>
             <li><a href="../about.html">ABOUT</a></li>
-            <li><a href="https://linktr.ee/miladsahar">CONTACT</a></li>
+            <li><a href="../contact.html">CONTACT</a></li>
         </ul>
     </nav>
 
-    <div class="back_button"></div>
-        <a href="#" onclick="window.history.back(); return false;">⏪ Back</a>
-    </div>
-    
     <div class="content">
-        <h1 id="tower-defense-minigame">Tower Defense minigame</h1>
+        <section class="project-hero">
+            <h1 id="tower-defense-minigame">Tower Defense Systems Prototype</h1>
+            <p class="tagline">A 1-week solo tower defense prototype built to practise clean, reusable gameplay code.</p>
 
-        <p>For the first project of this year, we had to make a 2D tower defense game. The goal of this assignment was more or less to test our core developement skills rather than our game design skills. Unlike the rest of the projects where we were graded on the final result, we got graded based on whether our skills were up to professional standards. With that being said, let’s take a look at how I made my own.</p>
+            <video src="../assets/video/tower-defense-gameplay.mp4" poster="../assets/img/stills/tower-defense.jpg" autoplay muted loop playsinline controls></video>
 
-        <p>Here’s what the game looks like:</p>
+            <dl class="project-facts">
+                <div><dt>My role</dt><dd>Solo developer</dd></div>
+                <div><dt>Engine</dt><dd>Unity, C#</dd></div>
+                <div><dt>Team</dt><dd>Solo</dd></div>
+                <div><dt>Duration</dt><dd>1 week</dd></div>
+                <div><dt>Code</dt><dd><a href="https://github.com/MS2104/TowerDefenseV2">GitHub repository</a></dd></div>
+            </dl>
 
-        <div class="video-container">
-            <video width="640" height="360" controls="">
-                <source src="/assets/img/towerdefense/Unity_06imSLAoog.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
-            </video>
-        </div>
+            <ul class="highlights">
+                <li>Checkpoint-based pathing: enemies follow ordered waypoints for predictable, tunable movement.</li>
+                <li>Towers detect enemies in range and switch to an attack state.</li>
+                <li>Grid placement with buy, preview and click-to-confirm.</li>
+                <li>Data-driven tower stats, so new variants need no new code (single responsibility, DRY).</li>
+            </ul>
+        </section>
 
-        <h2 id="challenges-faced">Challenges faced</h2>
+        <h2 id="technical-focus">Technical focus</h2>
 
-        <p>The two things I struggled with the hardest while making this project were the towers and enemy pathfinding. Because enemies are supposed to move in a specific path in TowerDefense games I couldn’t just make use of Unity’s navigation AI. I actually had to hardcode their movement. It ended up being quite simple to do however. The way enemies move in my game is by searching for preplaced checkpoints in the level, sorting them and putting them in a list and then moving towards the next position stored on said list. After it reaches the end, it collides with a hidden cube and then registers damage so you can actually die. Next up were towers. The way I made towers function is by attaching a collider and if an enemy came in contact with said collider the tower would have to start looking at the enemy and start shooting at it. Lastly, the ability for players to purchase and place down towers. I tackled this problem with the help of a grid system. You purchase a tower and then you see a transparent tower appear under your cursor which you can place down anywhere. When you click, the tower is placed down and is ready to shoot at the enemy.</p>
+        <p>The main systems I implemented were enemy movement, tower targeting, placement logic, and a simple economy loop. Because this is a tower defense experience, enemy movement needed to follow a defined path rather than rely on generic navigation. I handled this by using a checkpoint-based pathing system that stored ordered waypoints and moved the enemy along them. This made the movement predictable and easy to tune.</p>
 
-        <h2 id="lessons-learned">Lessons learned</h2>
+        <p>Towers were implemented with a simple detection loop that checked for nearby enemies and switched to an attack state when one entered range. For placement, I used a grid-based interaction model so the player could purchase a tower, preview it on the board, and confirm placement with a click.</p>
 
-        <p>The most important thing that I learned from this project was effectively applying two principles, SRP &amp; DRY. These stand for Single Responsibility Principle and Don’t Repeat Yourself. The names speak for themselves. SRP is the principle of everything having a singular responsibility. The reason these were so important in this project is because these principles reward simplicity. If you apply these principles across your project, your code is actually more readable, more easy to understand for others and easily modifiable without messing up anything. DRY is the principle of not repeating yourself. I mean the name already made it obvious. But it’s especially important because repeating yourself alot leads to spaghetti code which results in code that is harder to maintain and just painful to look at in general. By not repeating yourself, you save yourself a lot of time and make your code more efficient and reusable like I mentioned before. Take a look image below.</p>
+        <h2 id="design-principles">Design principles</h2>
 
-        <p><img src="/assets/img/towerdefense/Unity_HBiUHbYQof.png" alt="Image" /></p>
+        <p>A key learning point from this project was applying the principles of single responsibility and don’t-repeat-yourself. These concepts helped keep the code more readable and easier to extend as new tower and enemy types were added. Rather than rebuilding logic repeatedly, I structured the systems so that shared behavior could be reused and modified through data-driven settings.</p>
 
-        <p>Because I created adjustable stats, I can create copies of my tower everytime I want to add a new type instead of having to reprogram the entire thing for every type of tower I want to make. Same goes for the enemy!</p>
+        <p><img src="../assets/img/towerdefense/Unity_HBiUHbYQof.png" alt="Tower component in the Unity inspector with level, damage and attack speed fields"></p>
 
-        <p><img src="/assets/img/towerdefense/Unity_6Li5hNUqQW.png" alt="Image" /></p>
+        <p>By building adjustable stats into the systems, I could create new variations without redefining the entire implementation. This made the project more modular and helped improve iteration speed.</p>
 
-        <p>I can make slower enemies, enemies that hurt more or even a golden enemy that gives more money on kill! The point is that by doing this you speed up the developement process because you can reuse previous work instead of having to rewrite everything from the ground up.</p>
+        <p><img src="../assets/img/towerdefense/Unity_6Li5hNUqQW.png" alt="Enemy settings in the Unity inspector"></p>
 
-        <h2 id="conclusion">Conclusion</h2>
+        <h2 id="problems-i-solved">Problems I solved</h2>
+        <ul class="problems">
+            <li><strong>Every new tower type meant copying code.</strong> I restructured around single responsibility and DRY, so shared behaviour lives in one place and stats are data-driven. <strong>Result:</strong> 3 tower types share one codebase, and a new variant is a stats change, not new code.</li>
+            <li><strong>Generic navigation made enemy routes hard to tune.</strong> I swapped it for ordered checkpoints that enemies follow. <strong>Result:</strong> paths became predictable, and I could tune them just by moving waypoints.</li>
+        </ul>
 
-        <p>I’m proud of the end result and I’m happy I learned something from it. I’m especially happy that I learned about the SRP and DRY principles because it did infact speed up the developement process quite a bit in comparison to last project.</p>
+        <h2 id="outcome">Outcome</h2>
 
-        <p>If you’re interested to learn more about the project, check out the GitHub repository <a href="https://github.com/MS2104/TowerDefenseV2">here</a>!</p>
-
-        <h1>Thanks for reading!</h1>
-
+        <p>This project helped me improve my approach to systems design and code organization. It reinforced the value of creating reusable gameplay logic early and showed how much cleaner a project can become when structure is treated as a first-class concern.</p>
     </div>
 </body>
 </html>

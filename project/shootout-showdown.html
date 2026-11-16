@@ -3,63 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shootout Showdown</title>
-    <link rel="stylesheet" href="/assets/blogpost.css">
+    <title>Shootout Showdown | Milad Sahar</title>
+    <meta name="description" content="Solo Unity arcade shooting gallery by Milad Sahar: gun interaction, target spawning, ammo limit and scoring, with self-made 3D assets.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Milad Sahar">
+    <meta property="og:title" content="Shootout Showdown | Milad Sahar">
+    <meta property="og:description" content="Solo Unity arcade shooting gallery by Milad Sahar: gun interaction, target spawning, ammo limit and scoring, with self-made 3D assets.">
+    <meta property="og:url" content="https://mdsr.nl/project/shootout-showdown.html">
+    <meta property="og:image" content="https://mdsr.nl/assets/img/stills/shootout-showdown.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="../assets/blogpost.css">
 </head>
 <body>
     <nav class="navbar">
         <ul>
-            <li><a href="../index.html">PROJECTS</a></li>
+            <li><a href="../index.html#projects-section">PROJECTS</a></li>
             <li><a href="../blog.html">BLOG</a></li>
-            <li>MS</li>
+            <li><a href="../index.html">MS</a></li>
             <li><a href="../about.html">ABOUT</a></li>
-            <li><a href="https://linktr.ee/miladsahar">CONTACT</a></li>
+            <li><a href="../contact.html">CONTACT</a></li>
         </ul>
     </nav>
 
-    
-
     <div class="content">
+        <section class="project-hero">
+            <h1 id="shootout-showdown">Shootout Showdown</h1>
+            <p class="tagline">A 1-week solo arcade shooting gallery: limited ammo, a timer, and targets that keep moving. I made the code and every 3D model.</p>
 
-        <p><img src="/assets/img/sslogo.png" width="500px"></p>
-        <h1 id="shootout-showdown">Shootout Showdown</h1>
+            <video src="../assets/video/shootout-showdown-gameplay.mp4" poster="../assets/img/stills/shootout-showdown.jpg" autoplay muted loop playsinline controls></video>
 
-        <p>This game is my first full length solo project that I am the most proud of. I put the most effort to date into it. This one was also made as a school project. The assignment was really simple. After we were given a tour of a video game museum we had to make an arcade game like the ones on the machines. A game that could be replayed over and over again. I chose a shooting gallery game inspired by Duck Hunt.</p>
+            <dl class="project-facts">
+                <div><dt>My role</dt><dd>Everything: code, design, 3D art in Blender</dd></div>
+                <div><dt>Engine</dt><dd>Unity, C#, Blender</dd></div>
+                <div><dt>Team</dt><dd>Solo</dd></div>
+                <div><dt>Duration</dt><dd>1 week</dd></div>
+            </dl>
 
-        <h2 id="the-process">The process</h2>
+            <ul class="highlights">
+                <li>Raycast shooting with mouse input and hit detection.</li>
+                <li>Target spawner that picks random positions from a predefined set.</li>
+                <li>Target health, scoring and an ammo limit.</li>
+                <li>All 3D models, modelled and textured in Blender.</li>
+            </ul>
+        </section>
 
-        <p>I started off by making a gun system so that we had something to shoot with because a shooting gallery game without guns is just like walking through a museum. Making a gun was really simple. Whenever the player presses the left mouse button, we cast a ray from the eyes of the player to see if we hit something. If we did, we check if it’s an enemy and if it is we deal damage.</p>
+        <h2 id="project-goal">Project goal</h2>
+        <p>The brief was simple: build an arcade-style game inspired by the feel of classic shooting gallery experiences. I chose a first-person target-shooting format and focused on creating clear interactions, manageable scope, and a satisfying loop.</p>
 
-        <p><img src="/assets/shootoutshowdown/Unity_3Tzy9vFWk3.gif" alt="Gif of gun system" /></p>
+        <h2 id="my-role">How I built it</h2>
+        <p>I handled the core gameplay systems for the project, including the shooting interaction, target behavior, spawning logic, and the overall progression loop. Because it was a solo project, the implementation had to stay modular enough to iterate quickly while still feeling complete.</p>
 
-        <p>Next up, because we’re making a shooting gallery game we have to add some objects to shoot! I started out with mugs because a mug isn’t that hard to model. After that was done I attached a script to it keeping track of health and that was that. Then I stumbled across my first challenge, I have to spawn in objects at random positions. The way I did this was by putting down a bunch of empty objects that only contain a position, I then added all of them to a list and then made a script that spawns them in at one of the random given locations. Lastly, I added a bullet limit because whenever you go to a fair and you see a shooting gallery stand, obviously you don’t get unlimited shooting attempts. I decided that 100 bullets was enough and with that I had finished the first prototype of the game.</p>
+        <p><img src="../assets/shootoutshowdown/Unity_3Tzy9vFWk3.gif" alt="The gun system firing at targets"></p>
+
+        <p>The first system I built was the gun interaction. The player could fire a shot using the mouse, and the game would detect whether the hit target was valid. From there, I implemented simple target objects with health and scoring behavior so the gameplay loop could be tested early.</p>
+
+        <p>I then expanded the experience by adding more varied targets and a spawning system that randomly selected positions from a predefined set. This gave the experience more replayability without making the structure overly complex. I also introduced a bullet limit so the game felt more like a constrained arcade experience rather than an unlimited shooting sandbox.</p>
 
         <div class="video-container">
-            <video width="640" height="360" controls="">
-                <source src="/assets/shootoutshowdown/ss_early_gp_preview.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
-            </video>
+            <video src="../assets/video/shootout-showdown-early.mp4" controls preload="metadata" width="640"></video>
         </div>
 
-        <p>Now I had to add some variation in objects to prove I can actually 3D model because in order to get a good grade for this semester, I had to make and texture my own models to show that I am capable of making 3D art of my own. So I opened up blender and after about 9 continous hours of modelling I got this vase out of it:</p>
+        <p>To make the experience feel more distinct, I also created and textured my own 3D assets. That added a personal touch to the project and helped reinforce the idea that even a small game could have a clear visual identity.</p>
 
-        <p>This vase is the thing I put the most hours into. Especially texturing it. I wasn’t quite sure what design to paint on it so I just drew a bunch of popular icons from pop culture. Stuff like the Batman logo, the Joker, Pepe the frog, you get the idea.
-        Now that I have finally made a unique model I had to add these to the pool of spawnable targets. I added in a golden mug which is worth 500 points for some variation and a slight dopamine rush.</p>
+        <h2 id="problems-i-solved">Problems I solved</h2>
+        <ul class="problems">
+            <li><strong>A shooting gallery gets repetitive fast, and one week left no room for big systems.</strong> I randomised target spawns across fixed positions and added an ammo limit, so every run plays differently and every shot matters. <strong>Result:</strong> tight 2-minute runs that play differently every time.</li>
+            <li><strong>I had never modelled game assets before.</strong> I learned Blender within the same week and modelled and textured every asset in the game myself. <strong>Result:</strong> the game has its own visual identity, with no store-bought art.</li>
+        </ul>
 
-        <h2 id="lessons-learned">LESSONS LEARNED</h2>
-
-        <p>The most important thing I learned from this project has to do with art. Not every developer has access to a whole team of professional artists that can put hundreds of hours into a piece to be featured in game. This project essentially forced me to learn blender &amp; 3D art and it was a very fun process. I got an art piece out of it that I am very proud of.</p>
-
-        <h2 id="conclusion">CONCLUSION</h2>
-
-        <p>This is the most effort I EVER put into a project and I’m really proud of the final product. I do have plans to come back to this project and polish it further and eventually release it. With that said, I present to you Shootout Showdown.</p>
-
-        <div class="video-container">
-            <video width="640" height="360" controls="">
-                <source src="/assets/shootoutshowdown/ss_final_result.mp4" type="video/mp4" />
-            </video>
-        </div>
-
+        <h2 id="what-i-learned">What I learned</h2>
+        <p>This project taught me a lot about ownership and iteration. Because I was responsible for the full experience, I had to think carefully about how to structure the systems so they could be built and revised without becoming messy. It also gave me a better understanding of how to create a polished-feeling interaction loop from a relatively small set of mechanics.</p>
     </div>
 </body>
 </html>

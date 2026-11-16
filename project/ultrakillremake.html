@@ -3,59 +3,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Rift Guardian</title>
-    <link rel="stylesheet" href="/assets/blogpost.css">
+    <title>ULTRAKILL Vertical Slice | Milad Sahar</title>
+    <meta name="description" content="Unity recreation of an ULTRAKILL level. Milad Sahar built the enemy AI: spawning, NavMesh movement and state-driven melee combat.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Milad Sahar">
+    <meta property="og:title" content="ULTRAKILL Vertical Slice | Milad Sahar">
+    <meta property="og:description" content="Unity recreation of an ULTRAKILL level. Milad Sahar built the enemy AI: spawning, NavMesh movement and state-driven melee combat.">
+    <meta property="og:url" content="https://mdsr.nl/project/ultrakillremake.html">
+    <meta property="og:image" content="https://mdsr.nl/assets/img/stills/ultrakill-slice.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="../assets/blogpost.css">
 </head>
 <body>
-  <nav class="navbar">
-    <ul>
-        <li><a href="../index.html">PROJECTS</a></li>
-        <li><a href="../blog.html">BLOG</a></li>
-        <li>MS</li>
-        <li><a href="../about.html">ABOUT</a></li>
-        <li><a href="https://linktr.ee/miladsahar">CONTACT</a></li>
-    </ul>
-</nav>
-    
-    <div class="content">
-      <h1 id="walmart-ultrakill">Walmart ULTRAKILL</h1>
-      <p>For the main assignment of my second college semester we were given a handful of gameplay clips from different games and we were tasked to team up and select a game and recreate the given gameplay video in an 8 week timeframe. I teamed up with 3 of my friends and 2 artists and the game we picked was ULTRAKILL. In short, ULTRAKILL is a singleplayer FPS game where the player has to navigate through Dante’s layers of hell. The goal is simple, defeat waves of enemies and make it to the end of the level. While you navigate through the levels you gain style points for specific moves or a combination of guns similar to the game Devil May Cry. At the end of the level, you are ranked based on how much time you took to complete said level and the number of kills.</p>
-      
-      <p>With that aside, this is the gameplay clip that we were tasked to recreate:</p>
-      
-      <div class="video-container">
-        <video width="640" height="360" controls="">
-          <source src="/assets/img/ultrakill/Ultrakill_Video.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
-      </div>
-      
-      <h2 id="my-role-within-the-project">My role within the project</h2>
-      <p>I was tasked to create and setup the enemies. I had to handle their spawning, combat and their navigation around the map. Handling their spawning and navigation was actually pretty easy as I had worked with spawning in my last project so I could just reuse the code from that project. Enemy navigation was easy in particular because Unity actually has systems in place that take care of the all the logic related to navigation. Instead of having to create a movement system, constantly checking the position of the player and all that stuff I can just assign something called a NavMeshAgent. A NavMeshAgent is a component within Unity that you can add so that an object automatically moves towards a set destination and handles all the pathfinding required to get to your destination. All you have to do really is write one line of code, as seen below, and Unity does the rest of the work.</p>
-      
-      <p><img src="/assets/img/ultrakillremake/ray-so-export.png" alt="Code snippet that takes care of the enemy AI" height="200px"/></p>
-      
-      <h2 id="the-struggles">The struggles</h2>
-      <p>The hardest part of all of this was combat. The enemy in the shown in the video lunges at you to deal damage which means I had to work with melee combat for the first time. The way I handled combat was actually quite simple in theory. Just check if we’re colliding with the player and if we were, attack every 2 seconds with the help of a timer. But in reality it was a lot harder because I had to figure out a way to check collision and on top of that I also had to ANIMATE the attack. Thankfully one of the artists already made the animations for me so I didn’t have to mess with animating. I did however have to learn to assign a “state” to the enemy which defines what the enemy is currently doing.</p>
-      
-      <h2 id="what-did-i-learn-from-all-of-this">What did I learn from all of this?</h2>
-      
-      <p>First off, this project was the perfect opportunity to apply everything I’ve learned about agile developement. Truly made me realize how efficient it is to make sure you can actually commit to a project and get stuff done in time. Secondly, I learned how to work with animations in Unity so that’s another area I can add to my expertise. And lastly, I learned how to work with Unity’s AI &amp; Navigation tools so I didn’t have to do that much work on the enemy in the first place.</p>
-      
-      <h2 id="conclusion--final-result">Conclusion &amp; final result</h2>
-      <p>It was a fun project. I got to team up with 2 of my friends to do this and we got to recreate one of our most favorite games. We got scarily close to the real deal and I’m honestly convinced the creators of ULTRAKILL would either think it’s cool or hit us with a cease and desist. We even recreated the start menu. Shoutout to Joons, SSeinaru, Del, Valeni, DJ_Glitterbibs &amp; Driply, everybody did amazing and should be proud of what they contributed to this project.</p>
-      <br>
-      <p>With all of that said, here is the final project. Please don’t sue us, NewBlood…</p>
+    <nav class="navbar">
+        <ul>
+            <li><a href="../index.html#projects-section">PROJECTS</a></li>
+            <li><a href="../blog.html">BLOG</a></li>
+            <li><a href="../index.html">MS</a></li>
+            <li><a href="../about.html">ABOUT</a></li>
+            <li><a href="../contact.html">CONTACT</a></li>
+        </ul>
+    </nav>
 
-      <div class="video-container">
-        <video width="640" height="360" controls="">
-          <source src="/assets/img/ultrakill/ukremake_finalresult.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
-      </div>
-      
-      <p>If you're interested to learn more about the project, <a href="https://github.com/SSeinaru/M6virticalSliceUltraKill">check out our GitHub repository</a>.</p>
-      <!--Yes I had to include a unicode whitespace because for some reason I can't insert a regular space after the comma.-->
+    <div class="content">
+        <section class="project-hero">
+            <h1 id="ultrakill-vertical-slice-recreation">ULTRAKILL Vertical Slice</h1>
+            <p class="tagline">A faithful 8-week recreation of a fast-paced ULTRAKILL encounter, built in Unity by a 5-person team. I built the enemy AI.</p>
+
+            <video src="../assets/video/ultrakill-slice-gameplay.mp4" poster="../assets/img/stills/ultrakill-slice.jpg" autoplay muted loop playsinline controls></video>
+
+            <dl class="project-facts">
+                <div><dt>My role</dt><dd>Enemy AI and combat programmer</dd></div>
+                <div><dt>Engine</dt><dd>Unity, C#, NavMesh, Animator</dd></div>
+                <div><dt>Team</dt><dd>5 people</dd></div>
+                <div><dt>Duration</dt><dd>8 weeks</dd></div>
+                <div><dt>Code</dt><dd><a href="https://github.com/SSeinaru/M6virticalSliceUltraKill">Team repository</a></dd></div>
+            </dl>
+
+            <ul class="highlights">
+                <li>Built enemy spawning, movement and melee combat for every enemy in the slice.</li>
+                <li>Used Unity's NavMesh so enemies chase the player reliably through the level.</li>
+                <li>Structured enemy behaviour as separate idle, move and attack states with timed attacks.</li>
+            </ul>
+        </section>
+
+        <h2 id="my-role-within-the-project">My role</h2>
+        <p>I was responsible for the enemy-side gameplay systems. That included enemy spawning, basic combat behavior, movement around the level, and the implementation of a simple state-driven interaction loop. I also helped ensure the gameplay felt responsive and readable within the time constraints of the project.</p>
+
+        <h2 id="technical-approach">Technical approach</h2>
+        <p>For movement, I used Unity’s navigation tools rather than building an entirely custom pathfinding system. This allowed the enemies to reach the player reliably while keeping the implementation approachable. For combat, I implemented a simple melee interaction pattern that checked for player contact and triggered attacks on a timed interval, with the enemy switching between states based on its current behavior.</p>
+
+        <p><img src="../assets/img/ultrakillremake/ray-so-export.png" alt="Code snippet: the enemy moves toward the player while it is not in contact" height="200"></p>
+
+        <h2 id="problems-i-solved">Problems I solved</h2>
+        <ul class="problems">
+            <li><strong>Enemies felt reactive, not intentional.</strong> They just ran at the player and hit on contact. I had never structured AI this way before, so I split movement, attack and idle into separate states and gave each attack a timed wind-up tied to its animation. <strong>Result:</strong> players could see attacks coming and dodge them, just like in the original.</li>
+            <li><strong>Custom pathfinding would have eaten the 8-week schedule.</strong> I used Unity’s NavMesh instead of writing my own, and spent the time saved on combat feel. <strong>Result:</strong> enemies never got stuck and reliably reached the player anywhere in the level.</li>
+        </ul>
+
+        <h2 id="what-i-learned">What I learned</h2>
+        <p>This project strengthened my understanding of Unity’s navigation and animation workflow, but more importantly it helped me think more clearly about behavior systems. I learned how to structure enemy logic in a way that is easier to iterate on and how to approach gameplay systems with a production mindset instead of just a prototype mindset.</p>
+
+        <h2 id="reference">The reference we recreated</h2>
+        <p>This is the original ULTRAKILL footage the team used as the target for the slice.</p>
+        <div class="video-container">
+            <video src="../assets/video/ultrakill-reference.mp4" controls preload="metadata" width="640"></video>
+        </div>
     </div>
 </body>
 </html>

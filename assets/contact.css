@@ -1,0 +1,79 @@
+body {
+  background-image: url(../assets/img/19852128_6194995.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: white;
+  margin: 0;
+}
+
+.navbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  background-color: rgba(100, 100, 100, 0.5);
+  max-width: 800px;
+  margin: 30px auto;
+}
+
+.navbar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.navbar li {
+  margin: 0 20px;
+  list-style: none;
+}
+
+.navbar li a {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+}
+
+.navbar li a:hover {
+  color: #00bfff;
+}
+
+.content {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 24px;
+  text-align: center;
+}
+
+.lead {
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.contact-card {
+  background: rgba(0,0,0,0.28);
+  border-radius: 10px;
+  padding: 24px;
+}
+
+.contact-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.contact-card a {
+  color: #00bfff;
+}

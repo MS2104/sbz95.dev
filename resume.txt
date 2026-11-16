@@ -1,0 +1,20 @@
+Milad Sahar
+Game development student focused on gameplay programming, systems, and interactive prototypes.
+
+Email: hi@mdsr.nl
+GitHub: https://github.com/MS2104
+
+Summary
+I’m a student developer building gameplay systems in Unity and Unreal. I enjoy working on interaction design, AI, prototyping, and creating playable features that are clear, usable, and maintainable.
+
+Skills
+Unity, C#, Unreal Engine, VR, Gameplay Systems, AI, Tools / Prototyping
+
+Selected Projects
+- The Rift Guardian — Unreal VR project with gameplay systems, utility mechanics, and interaction logic.
+- Vertical Slice — Unity recreation project focused on enemy behavior, combat flow, and feedback systems.
+- Tower Defense Prototype — systems-focused project covering pathing, towers, and economy logic.
+- Shootout Showdown — arcade-style shooting gallery prototype built around gunplay and spawning logic.
+
+Education
+Game Development student, currently progressing through coursework with hands-on project work.

@@ -1,4 +1,14 @@
-/assets/img
 /_posts
 /_site
 /_layouts
+/.jekyll-cache
+
+# Raw screen captures. Compressed copies used by the site live in assets/video.
+/assets/img/ultrakill/*.mp4
+/assets/img/towerdefense/*.mp4
+
+# Unused duplicates and working files
+/assets/img/maths
+/assets/img/stills/_sheets
+
+/.github

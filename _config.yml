@@ -7,7 +7,3 @@ permalink: /:title/
 
 # Enable future posts
 future: true
-
-collections:
-  myposts:
-    output: true

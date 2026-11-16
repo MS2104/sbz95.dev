@@ -3,84 +3,101 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Milad Sahar</title>
+    <meta name="description" content="Milad Sahar, gameplay programmer (Unity, Unreal, C#) looking for a game development internship.">
+    <title>Milad Sahar | Game Development Portfolio</title>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Milad Sahar">
+    <meta property="og:title" content="Milad Sahar | Game Development Portfolio">
+    <meta property="og:description" content="Milad Sahar, gameplay programmer (Unity, Unreal, C#) looking for a game development internship.">
+    <meta property="og:url" content="https://mdsr.nl/">
+    <meta property="og:image" content="https://mdsr.nl/assets/img/stills/ultrakill-slice.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
     <nav class="navbar">
         <ul>
-            <li><a id="projects-link" href="index.html/#projects-section">PROJECTS</a></li>
+            <li><a href="index.html#projects-section">PROJECTS</a></li>
             <li><a href="blog.html">BLOG</a></li>
-            <li>MS</li>
+            <li><a href="index.html">MS</a></li>
             <li><a href="about.html">ABOUT</a></li>
-            <li><a href="https://linktr.ee/miladsahar">CONTACT</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
         </ul>
     </nav>
 
     <div id="home" class="page-content">
-      <div class="name-container">
-          <div class="name">
-              MILAD SAHAR
-          </div>
-          <h3 id="game-developer" class="title">Unity Game Developer</h3>
-          <a href="#projects-section" id="view-projects-btn" class="button">View Projects</a>
-      </div>
-  </div>
-    
+        <div class="name-container">
+            <div class="name">MILAD SAHAR</div>
+            <h3 id="game-developer" class="title">Gameplay Programmer | Unity & Unreal Student Developer</h3>
+            <p class="intro">I build gameplay systems, AI prototypes, interaction ideas, and tools with a focus on gameplay programming and production-minded development. I’m currently looking for internships in gameplay programming, engine support, or tools.</p>
+            <div class="hero-actions">
+                <a href="#projects-section" id="view-projects-btn" class="button">View Projects</a>
+                <a href="resume.html" class="button secondary">View Resume</a>
+            </div>
+        </div>
+    </div>
 
-    <div id="projects-section" class="page-content">
+    <div id="projects-section" class="page-content projects-section">
         <h1 class="pagetitle">Projects</h1>
 
         <div class="projects-container">
-          <div class="project-card">
-            <img src="assets/img/trglogo_new.png" alt="Project Image" class="project-image">
-            <div class="project-details">
-              <h3 class="project-title">The Rift Guardian</h3>
-              <p class="project-description">VR game project, first time working with Unreal Engine & VR</p>
-              <a href="project/theriftguardian.html" class="project-link">View Project</a>
+            <div class="project-card">
+                <img src="assets/img/stills/ultrakill-slice.jpg" alt="Enemies attacking the player in the ULTRAKILL vertical slice" class="project-image still">
+                <div class="project-details">
+                    <h3 class="project-title">ULTRAKILL Vertical Slice</h3>
+                    <p class="project-tags">Unity · C# · 5-person team · 8 weeks</p>
+                    <p class="project-description">I built the enemy AI: spawning, NavMesh chasing and state-driven melee combat.</p>
+                    <a href="project/ultrakillremake.html" class="project-link">View Project</a>
+                </div>
             </div>
-          </div>
-          
-          <div class="project-card">
-            <img src="assets/img/ultrakill/ultrakill_logo.png" alt="Project Image" class="project-image">
-            <div class="project-details">
-              <h3 class="project-title">Vertical Slice</h3>
-              <p class="project-description">Recreation of the game Ultrakill, part of a Vertical Slice project</p>
-              <a href="project/ultrakillremake.html" class="project-link">View Project</a>
-            </div>
-          </div>
-        
-          <div class="project-card">
-            <img src="assets/img/retro-controller.png" alt="Project Image" class="project-image">
-            <div class="project-details">
-              <h3 class="project-title">Untitled Tower Defense Game</h3>
-              <p class="project-description">Tiny tower defense game, made to experiment with mechanics</p>
-              <a href="project/tower-defense.html" class="project-link">View Project</a>
-            </div>
-          </div>
-          
-          <div class="project-card">
-            <img src="assets/img/sslogo.png" alt="Project Image" class="project-image">
-            <div class="project-details">
-              <h3 class="project-title">Shootout Showdown</h3>
-              <p class="project-description">Short arcade game.</p>
-              <a href="project/tower-defense.html" class="project-link">View Project</a>
-            </div>
-          </div>
 
-          <div class="project-card">
-            <img src="assets/img/house.png" alt="Project Image" class="project-image">
-            <div class="project-details">
-              <h3 class="project-title">This website</h3>
-              <p class="project-description">Live project, actively maintained  </p>
-              <a href="https://github.com/MS2104/sbz95.dev" class="project-link">View Project</a>
+            <div class="project-card">
+                <img src="assets/img/trglogo_new.png" alt="The Rift Guardian logo" class="project-image">
+                <div class="project-details">
+                    <h3 class="project-title">The Rift Guardian</h3>
+                    <p class="project-tags">Unreal Engine 5 · VR · 14-person team · 6 months</p>
+                    <p class="project-description">VR wave shooter. I built the healing syringe and stun device interactions.</p>
+                    <a href="project/theriftguardian.html" class="project-link">View Project</a>
+                </div>
             </div>
-          </div>
-      </div>
-      <br>
-      <div style="height: 50px;"></div>
-      <h3>Want me to help you realize your next project? <a href="https://www.youtube.com/watch?v=ZnJR7BF-Ask">Contact me.</a></h3>
-      <script src="smooth-scroll.js"></script>
+
+            <div class="project-card">
+                <img src="assets/img/stills/tower-defense.jpg" alt="Tower defense map with towers placed along the enemy path" class="project-image still">
+                <div class="project-details">
+                    <h3 class="project-title">Tower Defense Systems Prototype</h3>
+                    <p class="project-tags">Unity · C# · Solo · 1 week</p>
+                    <p class="project-description">Waypoint pathing, tower targeting, grid placement and data-driven tower stats.</p>
+                    <a href="project/tower-defense.html" class="project-link">View Project</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="assets/img/stills/shootout-showdown.jpg" alt="First-person view of the Shootout Showdown shooting gallery" class="project-image still">
+                <div class="project-details">
+                    <h3 class="project-title">Shootout Showdown</h3>
+                    <p class="project-tags">Unity · C# · Blender · Solo · 1 week</p>
+                    <p class="project-description">1-week arcade shooting gallery. I wrote the code and made every 3D model in Blender.</p>
+                    <a href="project/shootout-showdown.html" class="project-link">View Project</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-strip">
+            <h3>What I bring</h3>
+            <ul>
+                <li>Gameplay systems and prototyping</li>
+                <li>Unity and Unreal familiarity</li>
+                <li>VR and interaction experimentation</li>
+                <li>Clear communication and project ownership</li>
+            </ul>
+        </div>
+
+        <h3 class="cta-line">Interested in working together? <a href="contact.html">Contact me.</a></h3>
+    </div>
+
+    <script src="smooth-scroll.js"></script>
 </body>
 </html>
