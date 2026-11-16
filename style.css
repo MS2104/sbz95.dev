@@ -135,9 +135,9 @@ ul {
 }
 
 .project-card {
-  position: relative;
+  display: flex;
+  flex-direction: column;
   width: 250px;
-  min-height: 420px;
   border-radius: 10px;
   border: 2px solid rgba(255, 255, 255, 0.2);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
@@ -158,6 +158,9 @@ ul {
 }
 
 .project-details {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   padding: 15px;
 }
 
@@ -172,20 +175,19 @@ ul {
   font-size: 0.95rem;
   color: #FFF;
   line-height: 1.5;
+  margin: 0 0 15px;
 }
 
 .project-link {
   display: inline-block;
-  margin-top: 10px;
   padding: 10px 15px;
   background-color: #FFF;
   color: black;
   text-decoration: none;
   border-radius: 5px;
   transition: background-color 0.3s ease;
-  position: absolute;
-  bottom: 15px;
-  left: 15px;
+  margin-top: auto;
+  align-self: flex-start;
 }
 
 .project-link:hover {
@@ -210,10 +212,32 @@ ul {
 
 .cta-line {
   margin-top: 24px;
+  text-align: center;
+  line-height: 2.4;
+}
+
+.projects-section {
+  justify-content: flex-start;
+  min-height: 0;
+}
+
+.projects-section .pagetitle {
+  margin: 0 0 24px;
 }
 
 .cta-line a {
-  color: #00bfff;
+  display: inline-block;
+  margin-left: 8px;
+  padding: 8px 16px;
+  background-color: rgba(0, 191, 255, 0.25);
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.cta-line a:hover {
+  background-color: #00bfff;
 }
 
 .project-image.still {
