@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetcodeExperimenting | Milad Sahar</title>
+    <meta name="description" content="Online multiplayer prototype in Unity with Netcode for GameObjects. Milad Sahar built the player movement, the host/join flow and a dedicated server setup, solo.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Milad Sahar">
+    <meta property="og:title" content="NetcodeExperimenting | Milad Sahar">
+    <meta property="og:description" content="Online multiplayer prototype in Unity with Netcode for GameObjects. Milad Sahar built the player movement, the host/join flow and a dedicated server setup, solo.">
+    <meta property="og:url" content="https://mdsr.nl/project/netcodeexperimenting.html">
+    <meta property="og:image" content="https://mdsr.nl/assets/img/stills/netcodeexperimenting.svg">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="../assets/blogpost.css?v=20261127">
+</head>
+<body>
+    <nav class="navbar">
+        <ul>
+            <li><a href="../index.html#projects-section">PROJECTS</a></li>
+            <li><a href="../blog.html">BLOG</a></li>
+            <li><a href="../index.html">MS</a></li>
+            <li><a href="../about.html">ABOUT</a></li>
+            <li><a href="../contact.html">CONTACT</a></li>
+        </ul>
+    </nav>
+
+    <div class="content">
+        <section class="project-hero">
+            <h1 id="netcodeexperimenting">NetcodeExperimenting</h1>
+            <p class="tagline">An online multiplayer prototype where I’m learning how server-based multiplayer works from the ground up.</p>
+
+            <!-- Video is hosted externally; move it to assets/video/ when it can be self-hosted -->
+            <video src="https://r2.e-z.host/e4189845-aa03-4d60-bd74-885abf6c159a/lhl0qoxd.mp4" poster="../assets/img/stills/netcodeexperimenting.svg" autoplay muted loop playsinline controls preload="metadata"></video>
+            <p class="caption">Two clients connected peer-to-peer, with one player hosting. The game can also connect to a central dedicated server.</p>
+
+            <dl class="project-facts">
+                <div><dt>My role</dt><dd>Solo developer</dd></div>
+                <div><dt>Engine</dt><dd>Unity 6, C#, Netcode for GameObjects</dd></div>
+                <div><dt>Team</dt><dd>Solo passion project</dd></div>
+                <div><dt>Duration</dt><dd>6 weeks, ongoing</dd></div>
+            </dl>
+
+            <ul class="highlights">
+                <li>Rigidbody first-person movement driven by the new Input System, controlled only by the owning player.</li>
+                <li>Host/join lobby with nicknames, where the host loads the level through Netcode so every client follows automatically.</li>
+                <li>Clean leave and disconnect handling: players see why they were disconnected and return to the main menu.</li>
+                <li>One-click build of a Windows client and an Ubuntu dedicated server.</li>
+            </ul>
+        </section>
+
+        <h2 id="project-overview">Project overview</h2>
+        <p>NetcodeExperimenting is a passion project I started to learn how online multiplayer really works. It’s built in Unity with Netcode for GameObjects: players pick a nickname, host or join a game and move around the same world together. So far I’ve built the player movement and the server-based multiplayer setup myself.</p>
+
+        <h2 id="technical-focus">Technical focus</h2>
+        <p>Each player is a networked Rigidbody that only its owner controls. The owning client reads input through the new Input System and drives the movement, while other players just see the result. Nicknames are sent to the server, which checks and trims them before syncing them to everyone.</p>
+        <p>The lobby lets a player start as host or join as a client. When the host starts, it loads the gameplay scene through Netcode’s scene manager, so connected clients are moved to the same scene automatically. I also wrote an editor tool that builds the Windows client and the Linux dedicated server with one click, or from the command line.</p>
+
+        <h2 id="problems-i-solved">Problems I solved</h2>
+        <ul class="problems">
+            <li><strong>One player leaving froze another player’s movement.</strong> Every player prefab shared the same Input System asset, so when a remote player despawned it disabled the local player’s input too. I gave each player its own runtime copy of the input asset. <strong>Result:</strong> players can join and leave without affecting anyone else.</li>
+            <li><strong>Leaving a game left players stuck.</strong> When the host quit, clients stayed in a dead scene. I wrote a session controller that tells every client why they were disconnected, shuts the network down cleanly and returns them to the main menu. <strong>Result:</strong> leaving and losing connection are handled gracefully on every side.</li>
+        </ul>
+
+        <h2 id="what-i-learned">What I learned</h2>
+        <p>This project taught me to think about who owns each piece of state before writing gameplay code, and how much of multiplayer is about handling the moments when things go wrong, like a player leaving or a connection dropping. It’s the base I’m building the rest of the game on.</p>
+    </div>
+</body>
+</html>

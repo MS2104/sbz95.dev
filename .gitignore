@@ -12,3 +12,7 @@
 /assets/img/stills/_sheets
 
 /.github
+
+# Local SSH key files, never publish
+/hi
+/hi.pub
