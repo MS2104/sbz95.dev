@@ -4,18 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Rift Guardian | Milad Sahar</title>
-    <meta name="description" content="Unreal Engine VR wave survival shooter. Milad Sahar built the healing syringe and stun device interactions in a six-month agile team project.">
+    <meta name="description" content="Unreal Engine VR wave survival shooter. Milad Sahar built the healing syringe and the Memory Eraser stun device in a Scrum team at XR Lab.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Milad Sahar">
     <meta property="og:title" content="The Rift Guardian | Milad Sahar">
-    <meta property="og:description" content="Unreal Engine VR wave survival shooter. Milad Sahar built the healing syringe and stun device interactions in a six-month agile team project.">
+    <meta property="og:description" content="Unreal Engine VR wave survival shooter. Milad Sahar built the healing syringe and the Memory Eraser stun device in a Scrum team at XR Lab.">
     <meta property="og:url" content="https://mdsr.nl/project/theriftguardian.html">
     <meta property="og:image" content="https://mdsr.nl/assets/img/trglogo_new.png">
     <meta name="twitter:card" content="summary">
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="../assets/blogpost.css?v=20261127">
+    <link rel="stylesheet" href="../assets/blogpost.css?v=20261129">
 </head>
 <body>
     <nav class="navbar">
@@ -41,20 +41,24 @@
                 <div><dt>Engine</dt><dd>Unreal Engine 5, Blueprints, Meta Quest</dd></div>
                 <div><dt>Team</dt><dd>14 people, agile sprints</dd></div>
                 <div><dt>Duration</dt><dd>6 months</dd></div>
+                <div><dt>Docs</dt><dd><a href="https://github.com/MS2104/agp_vrshooter">Sprint reports and logs</a></dd></div>
             </dl>
 
             <ul class="highlights">
                 <li>Built a healing syringe with a collision-based, hands-on application flow in VR.</li>
-                <li>Built a charge-and-release stun device that temporarily disrupts enemy behaviour, with a flash, controller vibration and sound as feedback.</li>
+                <li>Built the Memory Eraser, a charge-and-release stun device that temporarily disrupts enemy behaviour, with a flash, controller vibration and sound as feedback. I took it from input detection to enemy stun logic over two sprints, and it went into the final build.</li>
                 <li>Set up VR input mapping and feedback timing so both items feel reliable to use.</li>
-                </ul>
+                <li>Worked in Scrum: user stories with acceptance criteria, planning poker, daily stand-ups, code review, sprint reviews and retrospectives.</li>
+                <li>One of five fixed testers who played the main build after every big feature push.</li>
+            </ul>
         </section>
 
         <h2 id="project-overview">Project overview</h2>
-        <p>The Rift Guardian is a wave-based survival shooter with a sci-fi setting, built over six months in Unreal Engine for VR. The experience was designed around short, replayable encounters where players use weapons and utility items to survive against incoming waves of enemies.</p>
+        <p>The Rift Guardian is a wave-based survival shooter with a sci-fi setting, built over six months in Unreal Engine for VR at XR Lab. You survive as long as you can against waves of ground and flying enemies, using guns, grenades, land mines, turrets, a shield and other items you buy in an in-game shop.</p>
+        <p>The game was built by a team of developers and artists. Each person owned one feature, such as an enemy type, a weapon, the shop or the wave system, and worked on it in a feature branch until it was reviewed and merged into the main map.</p>
 
         <h2 id="my-role">My role</h2>
-        <p>I contributed gameplay systems for two interaction-based items: a healing syringe and a stun-based utility device. The healing item was the more technically demanding of the two because it needed to feel coherent both visually and mechanically, while the stun device required a clear interaction loop and feedback for the player.</p>
+        <p>I contributed gameplay systems for two interaction-based items: a healing syringe and a stun-based utility device, the Memory Eraser. The healing item was the more technically demanding of the two because it needed to feel coherent both visually and mechanically, while the stun device required a clear interaction loop and feedback for the player.</p>
 
         <div class="syringeyapping">
             <div class="text-left">
@@ -67,6 +71,26 @@
             </div>
         </div>
 
+        <p>The team's stand-up log shows how the Memory Eraser came together across sprints 5 and 6:</p>
+        <ul class="problems">
+            <li><strong>Sprint 5, late May:</strong> built and fixed the input detection, so the device reacts reliably to the VR controller.</li>
+            <li><strong>Sprint 5, early June:</strong> moved on to the logic behind it and started on enemy stunning.</li>
+            <li><strong>Sprint 6, mid June:</strong> got the input and logic working together. An artist on the team made the blockout model for it in parallel.</li>
+            <li><strong>18 June:</strong> the Memory Eraser was added to the game, in time for the final sprint review.</li>
+        </ul>
+
+        <h2 id="how-we-worked">How we worked</h2>
+        <p>We worked in Scrum sprints and kept everything in Codecks: a product backlog, a sprint backlog and a Definition of Done. Every feature started as a user story with acceptance criteria, and we estimated the work together with planning poker. A card only moved to Done after someone else reviewed it.</p>
+        <p>Every day started with a stand-up, where each person said what they would work on and whether they needed help, and ended with a stand-down about what actually got done. We wrote both down in a shared log, which made it easy to see who was stuck and who could help.</p>
+        <p>At each sprint review we played the build together and went through every user story and its acceptance criteria. If a feature wasn't fully done, we wrote an extra To Do for it instead of calling it finished. In the retrospective we used a Start, Keep, More, Less and Stop doing format. One clear point was that bugs were found too late, so we chose five fixed testers who played the main build after every big feature push and made sure everyone played the game. I was one of those testers.</p>
+
+        <h2 id="footage">Sprint review footage</h2>
+        <p>Recording of our final sprint review on 20 June 2024, where we played the build and checked each user story.</p>
+        <div class="video-embed">
+            <iframe src="https://www.youtube-nocookie.com/embed/nKb4Gkbbw9M" title="The Rift Guardian sprint review, 20 June 2024" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        </div>
+        <p>More recordings: <a href="https://www.youtube.com/watch?v=hyIApV6SmjA">sprint review part 2</a> and <a href="https://www.youtube.com/watch?v=P_XcesiddMQ">the retrospective</a>. The full sprint reports and stand-up logs are in the <a href="https://github.com/MS2104/agp_vrshooter">project repository</a>.</p>
+
         <h2 id="problems-i-solved">Problems I solved</h2>
         <ul class="problems">
             <li><strong>The stun device didn’t read clearly in VR.</strong> Players couldn’t tell when it was charged or whether it had hit, and VR has no reliable HUD to explain it. I tuned the charge timing and layered three kinds of feedback: a visual flash, controller vibration and a sound effect. <strong>Result:</strong> with only a little direction, playtesters figured it out right away.</li>
@@ -75,6 +99,7 @@
 
         <h2 id="what-i-learned">What I learned</h2>
         <p>This project gave me practical exposure to Unreal Engine, VR interaction, and team-based iteration. It also showed me how important it is to think about usability and clarity when implementing mechanics, especially when the design is still evolving and the systems need to be adjusted quickly.</p>
+        <p>Working in a large team taught me that a feature isn't done when it works on your own machine. It is done when it has been reviewed, merged into the main build and tested by others. The daily stand-ups and the shared log also taught me to say early when I'm blocked, so a teammate can help before it costs the sprint.</p>
     </div>
 </body>
 </html>
