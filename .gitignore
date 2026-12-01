@@ -1,7 +1,9 @@
-/_posts
 /_site
-/_layouts
 /.jekyll-cache
+
+# Blog build output (ruby _blog/build.rb copies it to the root)
+/_blog/_site
+/_blog/.jekyll-cache
 
 # Raw screen captures. Compressed copies used by the site live in assets/video.
 /assets/img/ultrakill/*.mp4

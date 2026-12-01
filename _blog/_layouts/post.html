@@ -1,0 +1,46 @@
+{%- assign head_title = page.head_title | default: page.title -%}
+{%- if page.description -%}
+  {%- assign description = page.description -%}
+{%- else -%}
+  {%- assign description = page.excerpt | strip_html | normalize_whitespace | truncate: 160 -%}
+{%- endif -%}
+{%- assign image = page.image | default: site.default_image -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ head_title | escape }} | Milad Sahar</title>
+    <meta name="description" content="{{ description | escape }}">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Milad Sahar">
+    <meta property="og:title" content="{{ head_title | escape }} | Milad Sahar">
+    <meta property="og:description" content="{{ description | escape }}">
+    <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+    <meta property="og:image" content="{{ site.url }}{{ image }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="../assets/blogpost.css?v=20261127">
+</head>
+<body>
+    <nav class="navbar">
+        <ul>
+            <li><a href="../index.html#projects-section">PROJECTS</a></li>
+            <li><a href="../blog.html">BLOG</a></li>
+            <li><a href="../index.html">MS</a></li>
+            <li><a href="../about.html">ABOUT</a></li>
+            <li><a href="../contact.html">CONTACT</a></li>
+        </ul>
+    </nav>
+
+    <div class="content">
+        <h1>{{ page.title }}</h1>
+        <p class="post-date">{{ page.date | date: "%B %-d, %Y" }}</p>
+
+{{ content | replace: "<ul>", '<ul class="changes-list">' }}
+        <p class="post-back"><a href="../blog.html">Back to blog</a></p>
+    </div>
+</body>
+</html>

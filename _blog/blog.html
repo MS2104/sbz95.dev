@@ -1,0 +1,45 @@
+---
+permalink: /blog.html
+---
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Milad Sahar - Blog</title>
+        <meta name="description" content="Updates and dev notes from Milad Sahar&#x27;s game development portfolio.">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Milad Sahar">
+        <meta property="og:title" content="Milad Sahar - Blog">
+        <meta property="og:description" content="Updates and dev notes from Milad Sahar&#x27;s game development portfolio.">
+        <meta property="og:url" content="https://mdsr.nl/blog.html">
+        <meta property="og:image" content="https://mdsr.nl/assets/img/stills/ultrakill-slice.jpg">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+        <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+        <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+        <link rel="stylesheet" href="assets/blog.css?v=20261127">
+    </head>
+<body>
+    <nav class="navbar">
+        <ul>
+            <li><a href="index.html#projects-section">PROJECTS</a></li>
+            <li><a href="blog.html">BLOG</a></li>
+            <li><a href="index.html">MS</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+    </nav>
+    <div class="posts">
+{%- for post in site.posts %}
+        {%- assign link = post.url | remove_first: "/" %}
+        <article class="blog_article">
+            <h1><a href="{{ link }}">{{ post.title }}</a></h1>
+            <div class="date">{{ post.date | date: "%B %-d, %Y" }}</div>
+            <p>{{ post.summary | default: post.excerpt | strip_html | strip }}</p>
+            <a class="read-more" href="{{ link }}">Read post</a>
+        </article>
+{%- endfor %}
+    </div>
+</body>
+</html>

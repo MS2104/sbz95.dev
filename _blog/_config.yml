@@ -1,0 +1,24 @@
+# Jekyll settings for the blog only. The rest of the site is plain HTML.
+# Build with:  ruby _blog/build.rb   (run from the site root)
+title: Milad Sahar
+url: https://mdsr.nl
+timezone: Europe/Amsterdam
+markdown: kramdown
+
+# Posts live at blog/<file name without the date>.html
+permalink: /blog/:title.html
+
+# Every post uses the post layout, so a post only needs a title and a date.
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+# Image used when a post is shared and has no "image:" of its own
+default_image: /assets/img/stills/ultrakill-slice.jpg
+
+exclude:
+  - build.rb
+  - README.md
