@@ -16,65 +16,46 @@
     <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <style>
-        body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            line-height: 1.6;
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 32px 24px 48px;
-            color: #1f2937;
-            background: #f8fafc;
-        }
-        h1, h2 { margin-bottom: 0.3em; }
-        .section { margin-top: 24px; }
-        .pill { display: inline-block; margin: 4px 8px 4px 0; padding: 6px 10px; background: #e2e8f0; border-radius: 999px; font-size: 0.95rem; }
-        a { color: #0f766e; }
-    </style>
+*{box-sizing:border-box}
+.cv{max-width:900px;margin:0 auto;padding:32px 24px 48px;font-family:Inter,sans-serif;font-size:9.9pt;line-height:1.45;color:#1d2430}
+a{color:inherit;text-decoration:none}
+header{border-bottom:2px solid #0f766e;padding-bottom:9px;margin-bottom:11px}
+h1{margin:0;font-size:25pt;letter-spacing:.04em;font-weight:800}
+.sub{font-size:11.5pt;color:#0f766e;font-weight:600;margin-top:1px}
+.contact{margin-top:6px;color:#3a4453}
+.avail{margin-top:5px;display:inline-block;background:#e6f2f0;color:#0b5a54;font-weight:600;padding:2px 8px;border-radius:4px}
+.profile{margin:0 0 6px;color:#2b3340}
+.cols{display:grid;grid-template-columns:1.55fr 1fr;gap:9mm}
+h2{font-size:10pt;text-transform:uppercase;letter-spacing:.12em;color:#0f766e;margin:12px 0 6px;border-bottom:1px solid #d5dde4;padding-bottom:3px}
+.item{margin-bottom:10px}.item p{margin:2px 0 0}
+.item b{font-size:10.5pt}
+.meta{color:#5b6573;font-size:8.6pt}
+.w{display:flex;justify-content:space-between;gap:6px;margin-bottom:7px}
+.date{color:#5b6573;font-size:8.4pt;white-space:nowrap;text-align:right}
+.s{margin-bottom:5px}.k{display:block;font-weight:600;font-size:8.6pt;color:#5b6573}
+
+body{margin:0;background:#f8fafc;font-family:Inter,'Segoe UI',Arial,sans-serif}
+.cv{background:#fff}
+.top{max-width:900px;margin:0 auto;padding:16px 24px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-family:Inter,'Segoe UI',Arial,sans-serif;font-size:15px}
+.top a{color:#0f766e}
+.btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#0f766e;color:#fff!important;text-decoration:none;font-weight:600}
+.btn.alt{background:#e6f2f0;color:#0b5a54!important}
+.cv{font-size:15px}.cv h1{font-size:2.4rem}.cv .sub{font-size:1.1rem}
+.cv a{color:#0f766e}
+.cv .meta,.cv .date{font-size:.85rem}.cv h2{font-size:.95rem}.cv .item b{font-size:1.02rem}
+@media(max-width:700px){.cols{grid-template-columns:1fr!important;gap:0!important}.cv{padding:20px 16px 32px}.top{padding:12px 16px 0}}
+</style>
 </head>
 <body>
-    <h1>Milad Sahar</h1>
-    <p>Game development student focused on gameplay programming, systems, and interactive prototypes.</p>
-    <p>Email: <a href="mailto:hi@mdsr.nl">hi@mdsr.nl</a> | GitHub: <a href="https://github.com/MS2104">github.com/MS2104</a> | Portfolio: <a href="https://mdsr.nl">mdsr.nl</a> | <a href="assets/Milad-Sahar-CV.pdf">Download CV (PDF)</a></p>
-    <p><strong>Available for an internship: February – July 2027</strong></p>
-
-    <div class="section">
-        <h2>Summary</h2>
-        <p>I’m a student developer building gameplay systems in Unity and Unreal. I enjoy working on interaction design, AI, prototyping, and creating playable features that are clear, usable, and maintainable.</p>
-    </div>
-
-    <div class="section">
-        <h2>Skills</h2>
-        <div>
-            <span class="pill">Unity · since 2022</span>
-            <span class="pill">C# · since 2022</span>
-            <span class="pill">Unreal Engine · since 2023</span>
-            <span class="pill">VR</span>
-            <span class="pill">Blender · since 2022</span>
-            <span class="pill">Gameplay Systems</span>
-            <span class="pill">AI</span>
-            <span class="pill">Tools / Prototyping</span>
-        </div>
-    </div>
-
-    <div class="section">
-        <h2>Experience</h2>
-        <p><strong>XR Lab</strong> — Unreal Developer (VR gameplay), 2023 – 2024<br>
-        Built VR gameplay in Unreal Engine 5 as part of a 14-person scrum team on <em>The Rift Guardian</em>, a VR wave shooter. Responsible for the healing syringe and stun device interactions.</p>
-    </div>
-
-    <div class="section">
-        <h2>Selected Projects</h2>
-        <ul>
-            <li><strong>The Rift Guardian</strong> — Unreal VR project with gameplay systems, utility mechanics, and interaction logic.</li>
-            <li><strong>Vertical Slice</strong> — Unity recreation project focused on enemy behavior, combat flow, and feedback systems.</li>
-            <li><strong>Tower Defense Prototype</strong> — systems-focused project covering pathing, towers, and economy logic.</li>
-            <li><strong>Shootout Showdown</strong> — arcade-style shooting gallery prototype built around gunplay and spawning logic.</li>
-        </ul>
-    </div>
-
-    <div class="section">
-        <h2>Education</h2>
-        <p><strong>MBO Software Development</strong> — Mediacollege Amsterdam, currently enrolled</p>
-    </div>
+<nav class="top"><a href="index.html">&larr; Back to portfolio</a><span style="flex:1"></span>
+<a class="btn" href="assets/cv/Milad-Sahar-CV-EN.pdf" download>Download CV (PDF, English)</a>
+<a class="btn alt" href="assets/cv/Milad-Sahar-CV-NL.pdf" download>Download cv (PDF, Nederlands)</a></nav>
+<div class="cv"><header><h1>Milad Sahar</h1><div class="sub">Game development student · Gameplay programmer (Unity, C#)</div>
+<div class="contact">Amsterdam · <a href="mailto:hi@mdsr.nl">hi@mdsr.nl</a> · <a href="https://mdsr.nl">mdsr.nl</a> · <a href="https://github.com/MS2104">github.com/MS2104</a></div>
+<div class="avail">Looking for an internship: February – July 2027</div></header>
+<p class="profile">Software Development student at Mediacollege Amsterdam who builds gameplay systems in Unity and C#. I've worked on team projects of 5 and 14 people and build my own projects outside school, most recently an online multiplayer shooter. Full project write-ups and videos are on mdsr.nl.</p>
+<div class="cols"><main><h2>Projects</h2><div class="item"><div class="row"><b>NetcodeExperimenting</b></div><div class="meta">Solo passion project · Unity 6, C#, Netcode for GameObjects · 2026</div><p>Online multiplayer FPS. Server-authoritative hitscan guns with anti-cheat checks, data-driven weapons, host/join play and a one-click build of a Windows client and an Ubuntu dedicated server.</p></div><div class="item"><div class="row"><b>ULTRAKILL Vertical Slice</b></div><div class="meta">School · 5-person team · Unity, C# · 8 weeks</div><p>Recreated a fast-paced combat encounter. I built the enemy AI: spawning, NavMesh chasing and state-driven melee attacks with readable wind-ups.</p></div><div class="item"><div class="row"><b>The Rift Guardian</b></div><div class="meta">XR Lab · 14-person Scrum team · Unreal Engine 5, VR · 2023 – 2024</div><p>VR wave shooter for Meta Quest. I built the healing syringe and the stun device, including VR input and feedback (flash, vibration, sound).</p></div><div class="item"><div class="row"><b>Shootout Showdown</b></div><div class="meta">Solo · Unity, C#, Blender · 1 week</div><p>Arcade shooting gallery with raycast shooting, random target spawns and an ammo limit. I wrote all the code and modelled every 3D asset in Blender.</p></div><div class="item"><div class="row"><b>Tower Defense Prototype</b></div><div class="meta">Solo · Unity, C# · 1 week</div><p>Waypoint pathing, tower targeting, grid placement and data-driven tower stats, so a new tower type is a stats change instead of new code.</p></div></main>
+<aside><h2>Work experience</h2><div class="w"><div><b>Sales assistant</b><br><span class="meta">Xenos, Amsterdam</span></div><div class="date">Oct 2025 – Oct 2026</div></div><div class="w"><div><b>IT support</b><br><span class="meta">Student aan Huis B.V.</span></div><div class="date">Nov 2024 – Sep 2025</div></div><div class="w"><div><b>Sales assistant</b><br><span class="meta">MediaMarkt, Amsterdam</span></div><div class="date">Jan 2023 – Mar 2024</div></div><div class="w"><div><b>Delivery driver</b><br><span class="meta">Domino's, Amsterdam Oost</span></div><div class="date">Oct 2019 – Feb 2023</div></div><h2>Education</h2><div class="w"><div><b>Software Developer (MBO 4)</b><br><span class="meta">Mediacollege Amsterdam<br>Sep 2021 – present, graduating 2027</span></div></div>
+<h2>Skills</h2><div class="s"><span class="k">Engines</span>Unity, Unreal Engine 5 (Blueprints)</div><div class="s"><span class="k">Programming</span>C#, JavaScript, HTML/CSS, Python</div><div class="s"><span class="k">Multiplayer</span>Netcode for GameObjects, dedicated servers</div><div class="s"><span class="k">Tools</span>Git, Perforce, Blender, Visual Studio</div><div class="s"><span class="k">Way of working</span>Scrum, sprint reviews, playtesting</div><h2>Languages</h2><div class="s">Dutch (fluent) · English (fluent)</div></aside></div></div>
 </body>
 </html>
