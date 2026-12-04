@@ -60,8 +60,6 @@
         <p><strong>State machine.</strong> Our artist delivered the Filth model with an Animator controller holding its idle, walk and attack animations, but nothing connecting them. I turned it into the enemy's state machine: six transitions so every state can reach every other, each driven by its own trigger (such as <code>WalkToAttack</code> and <code>AttackToWalk</code>). The enemy script fires those triggers when it starts or stops touching the player and when its attack cooldown ends, and exit times let an attack finish before the enemy changes state. On the code side, two flags (<code>isTouching</code> and <code>hasAttacked</code>) decide whether the enemy is chasing, attacking or waiting out its cooldown, and the Animator follows those changes.</p>
         <p><strong>Waves.</strong> A <code>WaveManager</code> spawns the enemy prefab at the level's spawn points and keeps count of how many are alive. Each enemy reports its death back to it, and the second wave starts only when the count reaches zero.</p>
 
-        <p><img src="../assets/img/ultrakillremake/ray-so-export.png" alt="Code snippet: the enemy moves toward the player while it is not in contact" height="200"></p>
-
         <h2 id="problems-i-solved">Problems I solved</h2>
         <ul class="problems">
             <li><strong>Endless spawning didn't feel like ULTRAKILL.</strong> My first spawner kept adding an enemy every 2.5 seconds up to a limit, so the fight never had a shape. ULTRAKILL arenas come in waves, so I replaced it with a wave system that waits until you clear the room before sending the next group. <strong>Result:</strong> the level plays as two clear waves, like the original encounter.</li>
