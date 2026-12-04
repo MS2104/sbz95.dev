@@ -59,56 +59,11 @@
         <p><strong>Attacking.</strong> A trigger collider tells the enemy when it is touching the player. While it is, the enemy plays its attack animation, deals damage to the player's health, and waits out a 2-second cooldown before it can attack again. When the player steps away, it switches back to walking.</p>
         <p><strong>State machine.</strong> Our artist delivered the Filth model with an Animator controller holding its idle, walk and attack animations, but nothing connecting them. I turned it into the enemy's state machine: six transitions so every state can reach every other, each driven by its own trigger (such as <code>WalkToAttack</code> and <code>AttackToWalk</code>). The enemy script fires those triggers when it starts or stops touching the player and when its attack cooldown ends, and exit times let an attack finish before the enemy changes state. On the code side, two flags (<code>isTouching</code> and <code>hasAttacked</code>) decide whether the enemy is chasing, attacking or waiting out its cooldown, and the Animator follows those changes.</p>
         <p>The six transitions I added to the Animator (walk is the default state):</p>
-        <pre class="code-snippet"><code>walk   → attack   WalkToAttack
-walk   → idle     WalkToIdle
-idle   → attack   IdleToAttack
-idle   → walk     IdleToWalk
-attack → walk     AttackToWalk
-attack → idle     AttackToIdle</code></pre>
+        <p><img src="../assets/img/ultrakillremake/animator-transitions.webp" alt="The six Animator transitions I added between the walk, idle and attack states, each with its trigger: WalkToAttack, WalkToIdle, IdleToAttack, IdleToWalk, AttackToWalk and AttackToIdle" width="520" height="265" loading="lazy"></p>
         <p>Contact with the player flips the first flag and sends the enemy back to walking when the player gets away (<code>Enemy.cs</code>):</p>
-        <pre class="code-snippet"><code>private void OnTriggerEnter(Collider other)
-{
-    if (other.CompareTag("Player"))
-    {
-        isTouching = true;
-    }
-}
-
-private void OnTriggerExit(Collider other)
-{
-    if (other.CompareTag("Player"))
-    {
-        isTouching = false;
-        animator.SetTrigger("AttackToWalk");
-    }
-}</code></pre>
+        <p><img src="../assets/img/ultrakillremake/enemy-contact.webp" alt="Enemy.cs code: OnTriggerEnter sets isTouching to true when the enemy touches the player; OnTriggerExit sets it to false and fires the AttackToWalk trigger" width="520" height="490" loading="lazy"></p>
         <p>While it is touching the player, the enemy attacks, idles through its cooldown, and then goes back to attacking:</p>
-        <pre class="code-snippet"><code>void Update()
-{
-    // Check if the enemy is touching the player and hasn't attacked yet
-    if (isTouching &amp;&amp; !hasAttacked)
-    {
-        Attack();
-    }
-    ...
-}
-
-void Attack()
-{
-    hasAttacked = true;
-    animator.Play("attack filth");
-    animator.SetTrigger("AttackToIdle");
-    StartCoroutine(ResetAttackCooldown());
-    hp.health -= enemyDamageValue;
-}
-
-IEnumerator ResetAttackCooldown()
-{
-    yield return new WaitForSeconds(attackCooldown);
-    hasAttacked = false;
-    yield return new WaitForSeconds(attackCooldown);
-    animator.SetTrigger("IdleToAttack");
-}</code></pre>
+        <p><img src="../assets/img/ultrakillremake/enemy-attack-cycle.webp" alt="Enemy.cs code: Update calls Attack when isTouching is true and hasAttacked is false; Attack plays the attack animation, damages the player and starts ResetAttackCooldown, which clears hasAttacked and fires IdleToAttack after the cooldown" width="751" height="715" loading="lazy"></p>
         <p><strong>Waves.</strong> A <code>WaveManager</code> spawns the enemy prefab at the level's spawn points and keeps count of how many are alive. Each enemy reports its death back to it, and the second wave starts only when the count reaches zero.</p>
 
         <h2 id="problems-i-solved">Problems I solved</h2>
