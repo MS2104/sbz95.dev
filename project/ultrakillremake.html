@@ -4,18 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ULTRAKILL Vertical Slice | Milad Sahar</title>
-    <meta name="description" content="Unity recreation of an ULTRAKILL level. Milad Sahar built the enemy AI: spawning, NavMesh movement and state-driven melee combat.">
+    <meta name="description" content="Unity recreation of an ULTRAKILL encounter. Milad Sahar programmed the enemy: NavMesh chasing, melee attacks, an Animator state machine and the wave system.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Milad Sahar">
     <meta property="og:title" content="ULTRAKILL Vertical Slice | Milad Sahar">
-    <meta property="og:description" content="Unity recreation of an ULTRAKILL level. Milad Sahar built the enemy AI: spawning, NavMesh movement and state-driven melee combat.">
+    <meta property="og:description" content="Unity recreation of an ULTRAKILL encounter. Milad Sahar programmed the enemy: NavMesh chasing, melee attacks, an Animator state machine and the wave system.">
     <meta property="og:url" content="https://mdsr.nl/project/ultrakillremake.html">
     <meta property="og:image" content="https://mdsr.nl/assets/img/stills/ultrakill-slice.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="../assets/blogpost.css?v=20261127">
+    <link rel="stylesheet" href="../assets/blogpost.css?v=20261116">
 </head>
 <body>
     <nav class="navbar">
@@ -31,41 +31,46 @@
     <div class="content">
         <section class="project-hero">
             <h1 id="ultrakill-vertical-slice-recreation">ULTRAKILL Vertical Slice</h1>
-            <p class="tagline">A faithful 8-week recreation of a fast-paced ULTRAKILL encounter, built in Unity by a 5-person team. I built the enemy AI.</p>
+            <p class="tagline">A school team's recreation of an ULTRAKILL arena fight in Unity. I programmed the enemy: how it chases you, hits you, dies, and arrives in waves.</p>
 
             <video src="../assets/video/ultrakill-slice-gameplay.mp4" poster="../assets/img/stills/ultrakill-slice.jpg" autoplay muted loop playsinline controls></video>
 
             <dl class="project-facts">
-                <div><dt>My role</dt><dd>Enemy AI and combat programmer</dd></div>
-                <div><dt>Engine</dt><dd>Unity, C#, NavMesh, Animator</dd></div>
-                <div><dt>Team</dt><dd>5 people</dd></div>
-                <div><dt>Duration</dt><dd>8 weeks</dd></div>
-                <div><dt>Code</dt><dd><a href="https://github.com/SSeinaru/M6virticalSliceUltraKill">Team repository</a></dd></div>
+                <div><dt>My role</dt><dd>Enemy programmer</dd></div>
+                <div><dt>Engine</dt><dd>Unity, C#, NavMesh, Animator state machine</dd></div>
+                <div><dt>Team</dt><dd>8 people (4 programmers, 4 artists)</dd></div>
+                <div><dt>Duration</dt><dd>Nov 2023 – Feb 2024</dd></div>
+                <div><dt>Code</dt><dd><a href="https://github.com/SSeinaru/M6virticalSliceUltraKill">Team repository</a> (my work is in <code>Assets/Developers/milad</code>)</dd></div>
             </dl>
 
             <ul class="highlights">
-                <li>Built enemy spawning, movement and melee combat for every enemy in the slice.</li>
-                <li>Used Unity's NavMesh so enemies chase the player reliably through the level.</li>
-                <li>Structured enemy behaviour as separate idle, move and attack states with timed attacks.</li>
+                <li>Wrote the enemy script for the Filth enemy: melee attack on contact with a cooldown, damage to the player, and death.</li>
+                <li>Made enemies chase the player across the level with a NavMesh agent on a baked NavMesh.</li>
+                <li>Built the wave system used in the final level: 3 enemies, then 8 more once the first wave is cleared, across 11 spawn points.</li>
+                <li>Built the enemy's state machine in Unity's Animator: idle, walk and attack states joined by six trigger-driven transitions, switched from the enemy script.</li>
             </ul>
         </section>
 
         <h2 id="my-role-within-the-project">My role</h2>
-        <p>I was responsible for the enemy-side gameplay systems. That included enemy spawning, basic combat behavior, movement around the level, and the implementation of a simple state-driven interaction loop. I also helped ensure the gameplay felt responsive and readable within the time constraints of the project.</p>
+        <p>We were a team of four programmers and four artists, and each programmer owned one part of the game. Mine was the enemy. I wrote the scripts for enemy behaviour, movement, spawning and waves, plus the player's health value and its health bar on the HUD, and I connected the enemy to the gun so shots lowered its health. I built and tested everything in my own scene first, so we wouldn't get merge conflicts in the shared Unity scene. Then a teammate merged it into the main level.</p>
 
         <h2 id="technical-approach">Technical approach</h2>
-        <p>For movement, I used Unity’s navigation tools rather than building an entirely custom pathfinding system. This allowed the enemies to reach the player reliably while keeping the implementation approachable. For combat, I implemented a simple melee interaction pattern that checked for player contact and triggered attacks on a timed interval, with the enemy switching between states based on its current behavior.</p>
+        <p><strong>Movement.</strong> Each enemy has a <code>NavMeshAgent</code> that targets the player's position every frame, and stops moving while it is in contact with the player. I used Unity's NavMesh rather than writing my own pathfinding, so the time went into the combat instead.</p>
+        <p><strong>Attacking.</strong> A trigger collider tells the enemy when it is touching the player. While it is, the enemy plays its attack animation, deals damage to the player's health, and waits out a 2-second cooldown before it can attack again. When the player steps away, it switches back to walking.</p>
+        <p><strong>State machine.</strong> Our artist delivered the Filth model with an Animator controller holding its idle, walk and attack animations, but nothing connecting them. I turned it into the enemy's state machine: six transitions so every state can reach every other, each driven by its own trigger (such as <code>WalkToAttack</code> and <code>AttackToWalk</code>). The enemy script fires those triggers when it starts or stops touching the player and when its attack cooldown ends, and exit times let an attack finish before the enemy changes state. On the code side, two flags (<code>isTouching</code> and <code>hasAttacked</code>) decide whether the enemy is chasing, attacking or waiting out its cooldown, and the Animator follows those changes.</p>
+        <p><strong>Waves.</strong> A <code>WaveManager</code> spawns the enemy prefab at the level's spawn points and keeps count of how many are alive. Each enemy reports its death back to it, and the second wave starts only when the count reaches zero.</p>
 
         <p><img src="../assets/img/ultrakillremake/ray-so-export.png" alt="Code snippet: the enemy moves toward the player while it is not in contact" height="200"></p>
 
         <h2 id="problems-i-solved">Problems I solved</h2>
         <ul class="problems">
-            <li><strong>Enemies felt reactive, not intentional.</strong> They just ran at the player and hit on contact. I had never structured AI this way before, so I split movement, attack and idle into separate states and gave each attack a timed wind-up tied to its animation. <strong>Result:</strong> players could see attacks coming and dodge them, just like in the original.</li>
-            <li><strong>Custom pathfinding would have eaten the 8-week schedule.</strong> I used Unity’s NavMesh instead of writing my own, and spent the time saved on combat feel. <strong>Result:</strong> enemies never got stuck and reliably reached the player anywhere in the level.</li>
+            <li><strong>Endless spawning didn't feel like ULTRAKILL.</strong> My first spawner kept adding an enemy every 2.5 seconds up to a limit, so the fight never had a shape. ULTRAKILL arenas come in waves, so I replaced it with a wave system that waits until you clear the room before sending the next group. <strong>Result:</strong> the level plays as two clear waves, like the original encounter.</li>
+            <li><strong>Attacks and animations were out of sync.</strong> The enemy could snap from attacking back to walking in the middle of a swing. I built the Animator state machine with its own trigger for every transition and exit times on the attack, and fired them from the enemy script when contact started and ended. <strong>Result:</strong> an attack always plays out before the enemy moves on.</li>
+            <li><strong>Working in one Unity scene with four programmers.</strong> Scene files merge badly in Git. I built and tested the enemy in my own scenes with my own copy of the map, then handed over finished prefabs for the main level. <strong>Result:</strong> the enemy dropped into the final scene without breaking anyone else's work.</li>
         </ul>
 
         <h2 id="what-i-learned">What I learned</h2>
-        <p>This project strengthened my understanding of Unity’s navigation and animation workflow, but more importantly it helped me think more clearly about behavior systems. I learned how to structure enemy logic in a way that is easier to iterate on and how to approach gameplay systems with a production mindset instead of just a prototype mindset.</p>
+        <p>This was my first time making enemy behaviour that had to feel like an existing game, and my first time using Unity's NavMesh and Animator together. Looking back, I would apply damage on the frame where the attack animation lands instead of at the start of the attack, and let enemies register with the wave manager rather than searching for it at runtime. I also learned how much easier teamwork in Unity gets when everyone works in their own scene and hands over prefabs.</p>
 
         <h2 id="reference">The reference we recreated</h2>
         <p>This is the original ULTRAKILL footage the team used as the target for the slice.</p>
