@@ -1,0 +1,5 @@
+loading bar uit de footage halen
+voeg github toe aan main page
+haal afkorting uit navbar
+github updaten
+nieuw project toevoegen
